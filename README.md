@@ -4,7 +4,7 @@ Altera o Regimento Interno da Câmara dos Deputados para instituir a votação n
 
 | Campo | Informação |
 | --- | --- |
-| Autoria | [tmureebe](https://github.com/tmureebe) |
+| Autoria | [Thiago M Carrijo](https://github.com/tmureebe) |
 | Tema | Transparência legislativa |
 | Tipo | Projeto de resolução |
 | Esfera | Federal |
@@ -52,6 +52,6 @@ Esta minuta cidadã integra a iniciativa [Engenharia Legislativa Aberta](https:/
 
 ## Licença
 
-- **Textos:** A minuta, sua justificação, este README, o artigo e suas figuras estão sob a licença [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](LICENSE-CC-BY-4.0.txt). Você pode copiar, divulgar e adaptar, inclusive para apresentar a proposta, desde que cite a autoria (tmureebe), inclua o link para a licença e indique se fez mudanças.
+- **Textos:** A minuta, sua justificação, este README, o artigo e suas figuras estão sob a licença [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](LICENSE-CC-BY-4.0.txt). Você pode copiar, divulgar e adaptar, inclusive para apresentar a proposta, desde que cite a autoria (Thiago M Carrijo), inclua o link para a licença e indique se fez mudanças.
 - **Código e modelo:** O modelo do repositório e sua infraestrutura (código, esquema, guia de uso e exemplos), bem como o código de `docs/proposta/plenario.html`, seguem a licença [Apache 2.0](LICENSE).
 - **Fontes tipográficas:** a DM Sans, incorporada em `docs/proposta/plenario.html`, segue a SIL Open Font License 1.1, reproduzida no próprio arquivo.
