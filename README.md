@@ -50,4 +50,8 @@ O artigo apresenta a minuta, analisa dados de votações da Câmara, simula o im
 
 Esta minuta cidadã integra a iniciativa [Engenharia Legislativa Aberta](https://tmureebe.github.io/catalogo-legislativo-brasil/).
 
-**Licença da proposição** — [Apache 2.0](LICENSE), conforme a licença do repositório.
+## Licença
+
+- **Textos:** A minuta, sua justificação, este README, o artigo e suas figuras estão sob a licença [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](LICENSE-CC-BY-4.0.txt). Você pode copiar, divulgar e adaptar, inclusive para apresentar a proposta, desde que cite a autoria (tmureebe), inclua o link para a licença e indique se fez mudanças.
+- **Código e modelo:** O modelo do repositório e sua infraestrutura (código, esquema, guia de uso e exemplos), bem como o código de `docs/proposta/plenario.html`, seguem a licença [Apache 2.0](LICENSE).
+- **Fontes tipográficas:** a DM Sans, incorporada em `docs/proposta/plenario.html`, segue a SIL Open Font License 1.1, reproduzida no próprio arquivo.
