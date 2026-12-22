@@ -11,6 +11,12 @@ Altera o Regimento Interno da Câmara dos Deputados para instituir a votação n
 | Situação | Rascunho |
 | Localidade | Brasil |
 
+## Plenário em movimento
+
+Acompanhe uma sessão fictícia da abertura ao encerramento. Alterne entre **Regra atual** e **Com o PRC** para comparar a mesma pauta, conferir os placares e consultar os votos de cada deputado. Cada cenário dura cerca de três minutos.
+
+[Baixe a animação em HTML](https://github.com/tmureebe/PRC-votacao-simbolica/raw/refs/heads/main/docs/proposta/plenario.html) e abra o arquivo `plenario.html` no navegador. A simulação funciona offline. Se o navegador exibir o código, use **Salvar como** para guardar o arquivo com a extensão `.html`.
+
 ## Por que esta proposta foi criada
 
 A votação simbólica permite conhecer o resultado de uma deliberação sem registrar a posição individual de cada deputado. O artigo que fundamenta esta proposta identificou 1.581 decisões sem lista de votos entre 2.135 decisões ostensivas do Plenário em 2025 e nos dez primeiros meses de 2026 (74%). A proposta busca assegurar que os cidadãos possam saber o que foi votado e como cada representante se manifestou, inclusive em decisões sobre a tramitação das matérias.
