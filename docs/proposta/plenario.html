@@ -214,6 +214,68 @@ th{background:#eff5f0}td:nth-child(3){color:var(--green);font-weight:650}
 @media(min-width:971px) and (max-height:710px){
  .wrap{max-width:none}.nav{min-height:63px}
 }
+
+.caption>div{flex:1;min-width:0}
+#counter{margin-left:5px;color:#b4cac4;letter-spacing:.4px;font-weight:550}
+#advance{flex:none;gap:9px;padding:12px 17px;border-radius:12px;color:#173b33;background:#ffdb82;font-weight:800;font-size:15px}
+#advance:hover{background:#ffe9af}
+#advance svg{stroke-width:2.5}
+#advance:focus-visible{outline-color:#fff}
+@keyframes beckon{from{transform:translateX(4px)}to{transform:translateX(-3px)}}
+@media(prefers-reduced-motion:no-preference){
+ #advance svg{animation:beckon 1s ease-in-out infinite alternate}
+}
+#auto{font-size:14px;gap:8px}
+#auto:before{content:"";width:33px;height:19px;border-radius:20px;background:radial-gradient(circle at 10px center,#fff 6px,transparent 7px),#81948e}
+#auto[aria-pressed=true]:before{background:radial-gradient(circle at 23px center,#fff 6px,transparent 7px),var(--green)}
+.sound{position:relative;display:flex;align-items:center}
+.sound span,#arrow{display:flex;align-items:center;pointer-events:none}
+#speakerIcon{position:absolute;left:9px}
+.sound svg{width:17px}
+.sound select{padding-left:32px;padding-right:25px}
+.sound .dropdown{position:absolute;right:6px;width:15px}
+#theater:not(:fullscreen) .caption{min-height:116px}
+@media(min-width:971px) and (max-height:830px){
+ #theater:not(:fullscreen) .caption{min-height:103px}
+}
+@media(max-width:1170px){.player{gap:11px}.controls{gap:6px}}
+@media(max-width:970px){
+ .player{flex-wrap:wrap;justify-content:space-between;gap:6px 12px;padding:9px 15px}
+ .scrub{order:-1;flex-basis:100%;height:24px}
+ .controls{gap:2px}
+}
+@media(max-width:730px){
+ .caption{gap:10px;padding:14px;align-items:flex-start;flex-direction:column}
+ #advance{align-self:flex-end;padding:8px 14px;font-size:14px}
+ #theater:not(:fullscreen) .caption{min-height:164px}
+ #quote{font-size:15px}.voice{font-size:10px;letter-spacing:1px}
+ .player{gap:7px 4px;padding:7px 12px 11px}
+ .sound,#auto{order:2}
+ #auto{flex:1;justify-content:flex-start}
+ .sound select{font-size:13px}
+ .controls{flex:1;justify-content:flex-start}
+ #elapsed{margin-right:auto}
+ .speed{margin-left:6px}
+ .icon{width:28px}
+}
+@media(min-width:460px) and (max-width:730px){.player:after{content:"";flex-basis:100%;order:1}}
+@media(max-width:350px){
+  .player{padding-inline:7px}
+  .controls .icon{width:23px}
+  .speed{margin-left:0}
+  .sound select{font-size:12px;padding-left:27px}
+  #auto{font-size:12px;gap:4px}
+  #quote{font-size:14px}
+  .voice{font-size:9px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #theater:fullscreen .caption{flex-direction:row;align-items:center;min-height:74px;padding:8px}
+ #theater:fullscreen #quote{font-size:13px}
+ #theater:fullscreen .player{gap:4px;padding:3px 8px}
+ #theater:fullscreen .player:after{display:none}
+ #theater:fullscreen .icon{width:24px}
+ #theater:fullscreen #restart{display:none}
+}
 </style>
 <!--
 Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts) DMSans-Italic[opsz,wght].ttf: Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
@@ -337,8 +399,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div id="question" hidden><strong id="votingState">Em votação</strong><span id="object"></span></div>
 </div>
 <div class="caption" aria-live="polite" aria-atomic="true">
-<div><div class="voice"><span class="wave"><b></b><b></b><b></b><b></b><b></b></span><span id="person"></span></div>
+<div><div class="voice"><span class="wave"><b></b><b></b><b></b><b></b><b></b></span><span id="person"></span><span id="counter"></span></div>
 <p id="quote"></p></div>
+<button id="advance"><span id="advanceLabel">Começar</span><span id="arrow" data-icon="arrow"></span></button>
 </div>
 </section>
 <aside>
@@ -356,13 +419,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </aside>
 <div class="player" role="group" aria-label="Reprodução">
 <div class="controls">
-<button class="icon" id="prev" data-icon="prev" aria-label="Etapa anterior" title="Etapa anterior"></button>
+<button class="icon" id="prev" data-icon="prev" aria-label="Cena anterior" title="Cena anterior"></button>
 <button id="play" class="play"></button>
-<button class="icon" id="next" data-icon="next" aria-label="Próxima etapa" title="Próxima etapa"></button>
+<button class="icon" id="next" data-icon="next" aria-label="Próxima cena" title="Próxima cena"></button>
 </div>
 <div id="elapsed"></div>
 <div class="scrub"><div class="track" id="track"><i id="progress"></i><em id="handle"></em></div>
 <input type="range" id="seek" min="0" step=".01" aria-label="Posição da animação"></div>
+<button id="auto" aria-pressed="false" title="Avançar automaticamente entre as falas">Automático</button>
+<label class="sound"><span id="speakerIcon" data-icon="sound"></span><select id="audioMode" aria-label="Som da animação">
+<option value="all">Vozes e avisos</option><option value="chime">Só avisos</option><option value="none">Sem som</option>
+</select><span class="dropdown" data-icon="down"></span></label>
 <label class="speed"><select id="speed" aria-label="Velocidade da animação">
 <option value=".5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option><option value="4">4×</option></select></label>
 <button class="icon" id="restart" data-icon="restart" title="Reiniciar sessão" aria-label="Reiniciar sessão"></button>
@@ -380,6 +447,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 "use strict";
 const $ = id => document.getElementById(id);
 const paths = {
+  arrow:"M4 12h16M13 5l7 7-7 7",
+  sound:"M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 6q6 6 0 12",
+  muted:"M3 9h4l5-4v14l-5-4H3zM16 9l6 6m-6 0 6-6",
   hall:"M3 9h18L12 3zM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20",
   document:"M13 2H5v20h14V8l-6-6v6h6M8 12h8m-8 4h6",
   compare:"M3 3v18h18M8 16v-5m5 5V5m5 11V8",
@@ -442,7 +512,7 @@ function scenario(prc){
     starts.push(video);
   }
   function add(length,seconds,title,detail,speaker,quote,action="speech",data={}){
-    scenes.push({start:video,length,clock,seconds,chapter,title,detail,speaker,quote,action,...data});
+    scenes.push({number:scenes.length,start:video,length,clock,seconds,chapter,title,detail,speaker,quote,action,...data});
     video+=length;
     clock+=seconds;
   }
@@ -467,7 +537,7 @@ function scenario(prc){
     }
   }
   part();
-  add(8,60,"Abertura da sessão",prc?"Nesta sessão extraordinária, todas as decisões abertas terão voto nominal, como prevê o projeto de resolução.":"Os deputados registram presença. A sessão extraordinária de hoje tem dois projetos na Ordem do Dia.",president,
+  add(8,60,"Abertura da sessão",prc?"Nesta sessão extraordinária, todas as decisões abertas terão voto nominal, como prevê o projeto de resolução.":"Os deputados registram presença. Hoje serão discutidos dois projetos. A lista de assuntos da sessão se chama Ordem do Dia.",president,
     "Havendo número regimental, declaro aberta a sessão. Vamos à Ordem do Dia.","opening");
   add(7,90,"Conferência de presença","Há 416 presentes, incluindo quem preside a sessão. Para deliberar, são necessários pelo menos 257.",secretary,
     "Na pauta, os horários das bibliotecas federais e a transparência dos incentivos fiscais.","roll");
@@ -478,7 +548,7 @@ function scenario(prc){
     collect(0,60,11,"Rito abreviado","A pergunta e o texto já estão disponíveis. A coleta começa com a orientação e dura pelo menos 60 segundos neste item.","Líder de bancada",
       "Orientamos contra a retirada. Quem quer discutir o projeto hoje deve votar não.");
   }else{
-    add(6,45,"Orientação de bancada","A liderança recomenda uma posição. Cada deputado decide como se manifestar.","Líder de bancada",
+    add(6,45,"Orientação de bancada","Um líder fala em nome do seu grupo, a bancada. Cada deputado escolhe se vai seguir a recomendação.","Líder de bancada",
       "Orientamos contra a retirada. Queremos discutir o projeto hoje.","right");
     symbol(0,15,"Os favoráveis ficam sentados. A Presidência observa o Plenário e avalia qual posição prevalece.");
   }
@@ -492,7 +562,7 @@ function scenario(prc){
   add(6,50,"Texto principal","Com a discussão encerrada, o Plenário votará o projeto, exceto a exigência de abertura aos domingos.",president,
     "Em votação o texto principal, ressalvado o trecho destacado.","speech");
   if(prc){
-    collect(1,35,7,"Coleta em andamento","A votação começa com um prazo de 60 segundos. Uma liderança pede a conversão para o rito ordinário.","Líder de bancada",
+    collect(1,35,7,"Coleta em andamento","O prazo inicial é de 60 segundos. Uma liderança pede mais tempo para votar. Essa mudança se chama conversão de rito.","Líder de bancada",
       "Peço o rito ordinário para que todos confiram a versão final antes de confirmar o voto.",0,35/240,{support:true});
     collect(1,125,9,"Conversão de rito","Com 31 apoios, o prazo original de 60 segundos ganha mais 180. Os votos recebidos continuam válidos.",president,
       "Atingimos o apoio necessário. O prazo foi ampliado e cada deputado ainda pode alterar seu voto.",35/240,160/240,{converted:true});
@@ -502,7 +572,7 @@ function scenario(prc){
     symbol(1,18,"A Presidência observa quem se levanta. A decisão inicial depende da avaliação do conjunto.");
     add(5,8,"Resultado inicial","Uma bancada tem dúvida sobre a maioria. Antes de seguir, a Presidência abre espaço para um pedido de verificação.",president,
       "Aprovado o texto principal. Há pedido de verificação?","provisional",{index:1});
-    add(7,45,"Pedido de verificação","O pedido obtém 31 apoios, o mínimo de 6% da Câmara. A votação passa ao sistema nominal.","Líder de bancada",
+    add(7,45,"Pedido de verificação","Com 31 apoios, a bancada consegue uma nova votação para conferir o resultado. Desta vez, cada voto será identificado.","Líder de bancada",
       "Foi anunciado que o texto passou. Temos dúvida sobre a maioria e pedimos verificação.","verify",{index:1});
     collect(1,420,10,"Verificação nominal","A Mesa abre o painel eletrônico. Cada deputado registra sua escolha individualmente.",president,
       "Está aberta a votação nominal para verificar o resultado. Registrem seus votos.",0,.7);
@@ -518,7 +588,7 @@ function scenario(prc){
       "Nossa orientação é não. Defendemos que as equipes locais organizem os horários.",0,.5);
     add(6,40,"Coleta interrompida","Uma falha de acesso foi confirmada. A Mesa pausa o relógio, preserva os votos e habilita um canal alternativo.",secretary,
       "Confirmamos a integridade dos registros. Todos voltaram a ter acesso ao sistema.","incident",{index:2,from:.5,to:.5});
-    collect(2,30,6,"Coleta retomada","Os votos já recebidos são preservados. O painel volta a contar os 30 segundos restantes.",president,
+    collect(2,30,6,"Coleta retomada","Os votos já recebidos continuam valendo. O relógio volta a contar os 30 segundos restantes.",president,
       "Retomamos a votação pelo tempo que faltava. Confiram seus recibos.",.5,1);
   }else{
     add(6,45,"Orientação sobre o trecho","O deputado pode apoiar o projeto principal e discordar de uma de suas regras.","Líder de bancada",
@@ -527,7 +597,7 @@ function scenario(prc){
   }
   result(2,prc,"Rejeitado o trecho destacado. Fica excluída a obrigação de abrir aos domingos.");
   part();
-  add(8,180,"Lei complementar","O segundo projeto trata da divulgação de incentivos fiscais. Para aprová-lo são necessários 257 votos favoráveis.","Deputada · Relatora",
+  add(8,180,"Lei complementar","O segundo projeto trata da divulgação de incentivos fiscais. Por ser uma lei complementar, exige 257 votos a favor.","Deputada · Relatora",
     "O projeto permite acompanhar o valor e a duração de cada incentivo concedido.","left");
   if(prc){
     collect(3,140,9,"Quórum especial","A lei complementar exige rito ordinário desde o início. O tempo mínimo de coleta é de 180 segundos.",president,
@@ -805,8 +875,9 @@ function prepareRows(){
     for(let direction of [-1,1]){
       const bounds=[0,.51,1.01,1.38];
       for(let j=0;j<3;j++){
-        const a=bounds[j]+(j?.040:.049)+7/radius;
-        const b=bounds[j+1]-.032-7/radius;
+        if(row===0&&j===2)continue;
+        const a=bounds[j]+(j===0 ? .049 : .040)+12/radius;
+        const b=bounds[j+1]-.032-12/radius;
         segments.push([direction*a,direction*b]);
         const n=Math.max(1,Math.round((b-a)*radius/(42+row*1.6)));
         for(let k=0;k<n;k++){
@@ -901,21 +972,27 @@ function walking(id,x,y,dir,t,s){
   deputy(id,0,-12*s+Math.abs(stride)*1.5,s,dir<0,stride*1.3);
   pen.restore();
 }
-function walkers(s,r1,r2){
+function walkers(s){
   const {step,t,p}=s;
-  for(let i=0;i<5;i++){
-    let dir=i%2?1:-1;
-    let u=(t*.058+i*.232)%1;
-    if(step.action==="opening"){dir=-1;u=(p*.7+i*.19)%1}
-    if(step.action==="end"){dir=1;u=clamp(p*1.1+i*.08)}
-    const r=dir===1?214+u*550:764-u*550;
-    if(r<r1||r>=r2)continue;
-    const [x,y]=point(r,[-1.01,-.51,0,.51,1.01][i]);
+  const angles=[-1.01,-.51,0,.51,1.01];
+  angles.forEach((angle,i)=>{
+    // Nos corredores laterais, as tribunas ocupam a extremidade perto da Mesa.
+    const nearest=Math.abs(angle)>1?401:247;
+    const rate=.029+i*.0015;
+    const phase=(t*rate+i*.37+.23)%2;
+    let distance=Math.abs(phase-1);
+    let direction=phase<1?-1:1;
+    if(step.action==="end"){
+      const initial=Math.abs((step.start*rate+i*.37+.23)%2-1);
+      distance=mix(initial,1.3,p);
+      direction=1;
+    }
+    const r=mix(nearest,825,distance);
+    const [x,y]=point(r,angle);
     const scale=.69+r*.00036;
-    const fade=step.action==="end"?clamp((1-u)*10):clamp(Math.min(u,1-u)*10);
-    pen.save();pen.globalAlpha=fade;
-    walking(206+i,x+Math.sin(i*25+t*6)*1.3,y,dir,t,scale);pen.restore();
-  }
+    const sway=Math.sin(i*25+t*6)*1.3;
+    walking(206+i,x-13*Math.sin(angle)+sway,y,direction,t,scale);
+  });
 }
 function drawSeat(seat,s){
   const {x,y,angle,id,phase,empty}=seat;
@@ -952,19 +1029,26 @@ function drawSeat(seat,s){
   }
   pen.restore();
 }
-function speakingSignal(x,y,t){
-  for(let n=0;n<2;n++){
-    pen.beginPath();
-    pen.arc(x+10,y,7+n*4+Math.sin(t*6)*1.5,-.78,.78);
-    pen.strokeStyle="#ffdf87";pen.lineWidth=2.3;
-    pen.stroke();
+function speechBubble(x,y,t,shift=0){
+  pen.save();
+  pen.translate(x,y);
+  const scale=clamp(720/scene.clientWidth,1,1.42);
+  pen.scale(scale,scale);
+  pen.shadowColor="#032b32aa";pen.shadowBlur=6;pen.shadowOffsetY=2;
+  rect(-26+shift,-36,52,29,"white",14);
+  pen.shadowColor="transparent";
+  shape([shift-16,-15,0,0,shift+1,-12],"white");
+  for(let i=0;i<3;i++){
+    const lift=Math.max(0,Math.sin(t*6-i*.9));
+    ellipse(shift+(i-1)*11,-20-lift*3,3.1,3.1,"#163936");
   }
+  pen.restore();
 }
 function render(s){
   const {step,t,p}=s;
   ctx.drawImage(base,0,0,W,H);
   boards(s);flag(t);
-  const speaking=step.speaker===president;
+  const speaking=step.speaker===president&&!intro&&t<version.duration;
   for(let i=-3;i<=3;i++){
     const x=550+i*61,y=155-Math.abs(i)*2;
     if((!i&&speaking)||(i===-1&&step.speaker===secretary))glow(x,124,62,"#fff1a943");
@@ -972,37 +1056,153 @@ function render(s){
     deputy(30+i,x,y+2+Math.sin(i*4+t*2)*.65,i?.87:1.04,false,Math.sin(t*1.3+i)*1.3,!i&&speaking?.45+.38*Math.sin(t*3):0,true);
   }
   ctx.drawImage(daisFront,0,0,W,H);
-  if(speaking)speakingSignal(550,126,t);
-  if(step.speaker===secretary)speakingSignal(489,128,t);
-  for(let d of [-1,1]){
-    const x=550+d*271;
-    const talk=step.action===(d===-1?"left":"right")||d===1&&step.speaker.startsWith("Líder");
-    if(talk){
-      const a=1-smooth(clamp(p*5));
-      glow(x,213,78,"#ffed8b63");
-      walking(d<0?35:16,x+d*a*98,222+a*56,1,t,.95);
-      if(a<.01){
-        speakingSignal(x,180,t);
-        line([x+12,204,x+25,193+4*Math.sin(t*4)],"#294052",6);
-        ellipse(x+25,190+4*Math.sin(t*4),4,5,"#dba378");
-      }
-    }
-    lectern(x,talk);
-  }
-  rows.forEach((row,i)=>{
-    walkers(s,i===0?0:row.radius-42,row.radius+35);
+  const atLeft=step.action==="left";
+  const atRight=step.action==="right"||step.speaker.startsWith("Líder");
+  const side=atLeft?-1:1;
+  const podium=550+side*271;
+  const approach=1-smooth(clamp(p*5));
+  const speakerX=podium+side*approach*70;
+  const speakerY=222+approach*14;
+  for(const row of rows){
     ctx.drawImage(row.base,0,0,W,H);
     row.seats.forEach(seat=>drawSeat(seat,s));
-  });
+  }
+  // Os corredores ficam no primeiro plano durante todo o percurso.
+  for(const d of [-1,1]){
+    if((d===-1&&atLeft)||(d===1&&atRight))continue;
+    lectern(550+d*271,false);
+  }
+  if(atLeft||atRight){
+    glow(podium,205,64,"#ffe08d50");
+    if(approach>.25)lectern(podium,false);
+    walking(atLeft?35:16,speakerX,speakerY,1,t,.95);
+    if(approach<.01){
+      line([podium+12,204,podium+25,193+4*Math.sin(t*4)],"#294052",6);
+      ellipse(podium+25,190+4*Math.sin(t*4),4,5,"#dba378");
+    }
+    if(approach<=.25)lectern(podium,true);
+  }
+  walkers(s);
+  if(!intro&&t<version.duration){
+    if(speaking)speechBubble(561,111,t,42);
+    else if(step.speaker===secretary)speechBubble(489,112,t);
+    else if(atLeft||atRight)speechBubble(speakerX,speakerY-59,t);
+  }
   ctx.drawImage(vignette,0,0,W,H);
 }
 </script>
 <script>
-let version=versions[0],position=0,playing=true,lastTick=0,previousStep=null,chapterIndex=-1;
+let intro=true,waiting=false,automatic=false;
+let version=versions[0],position=0,playing=false,lastTick=0,previousStep=null,chapterIndex=-1;
 let scrubbing=false;
 const modal=$("modal");
-function sample(ver,t){
-  const step=ver.scenes.find(a=>t<a.start+a.length)||ver.scenes.at(-1);
+// Cada fala usa pequenas sílabas sem palavras, geradas no próprio navegador.
+let audioContext=null,channel=null;
+const pitches={
+  [president]:142,[secretary]:185, "Deputada · Autora do pedido":215,
+  "Líder de bancada":166,"Deputada · Relatora":196,"Deputado · Orador":122
+};
+function unlockSound(){
+  if($("audioMode").value==="none")return;
+  const AudioEngine=window.AudioContext||window.webkitAudioContext;
+  if(!AudioEngine){
+    $("audioMode").value="none";
+    audioLabel();
+    return;
+  }
+  try{
+    if(!audioContext)audioContext=new AudioEngine();
+  }catch{
+    $("audioMode").value="none";
+    audioLabel();
+    return;
+  }
+  if(audioContext.state==="suspended")audioContext.resume().catch(()=>{});
+}
+function silence(){
+  if(!channel)return;
+  const now=audioContext.currentTime;
+  channel.gain.setTargetAtTime(0,now,.008);
+  const oldChannel=channel;
+  setTimeout(()=>oldChannel.disconnect(),60);
+  channel=null;
+}
+function note(start,frequency,duration){
+  const osc=audioContext.createOscillator();
+  const envelope=audioContext.createGain();
+  osc.frequency.value=frequency;
+  envelope.gain.setValueAtTime(0,start);
+  envelope.gain.linearRampToValueAtTime(.085,start+.012);
+  envelope.gain.exponentialRampToValueAtTime(.0001,start+duration);
+  osc.connect(envelope).connect(channel);
+  osc.start(start);osc.stop(start+duration);
+}
+function syllable(output,start,pitch,duration,formants,endPitch){
+  const osc=audioContext.createOscillator();
+  const envelope=audioContext.createGain();
+  // Realça duas regiões de ressonância para alternar vogais fechadas e abertas.
+  const real=new Float32Array(14),imag=new Float32Array(14);
+  for(let i=1;i<imag.length;i++){
+    const frequency=i*pitch;
+    const low=Math.exp(-(((frequency-formants[0])/155)**2));
+    const high=Math.exp(-(((frequency-formants[1])/240)**2));
+    imag[i]=(.32+low*1.55+high*.85)/i;
+  }
+  osc.setPeriodicWave(audioContext.createPeriodicWave(real,imag));
+  osc.frequency.setValueAtTime(pitch*.94,start);
+  osc.frequency.exponentialRampToValueAtTime(pitch*1.05,start+duration*.35);
+  osc.frequency.exponentialRampToValueAtTime(endPitch,start+duration);
+  envelope.gain.setValueAtTime(0,start);
+  envelope.gain.linearRampToValueAtTime(.13,start+duration*.24);
+  envelope.gain.linearRampToValueAtTime(.083,start+duration*.64);
+  envelope.gain.linearRampToValueAtTime(0,start+duration);
+  osc.connect(envelope).connect(output);
+  osc.start(start);osc.stop(start+duration);
+}
+function soundFor(step,announce){
+  silence();
+  const mode=$("audioMode").value;
+  if(!audioContext||mode==="none"||!playing||modal.open||scrubbing||document.hidden)return;
+  const start=audioContext.currentTime+.02;
+  channel=audioContext.createGain();
+  channel.connect(audioContext.destination);
+  if(announce){
+    note(start,523.25,.23);
+    if(version.starts.includes(step.start))note(start+.10,784,.32);
+  }
+  if(mode!=="all"||!pitches[step.speaker])return;
+  const rand=random(9+step.number*325+step.quote.length);
+  const vowels=[[310,870],[530,1050],[405,1490],[650,1250],[360,1160]];
+  const filter=audioContext.createBiquadFilter();
+  filter.type="lowpass";
+  filter.frequency.value=1050+pitches[step.speaker]*1.5;
+  filter.Q.value=.55;
+  filter.connect(channel);
+  const basePitch=pitches[step.speaker];
+  const syllables=clamp(Math.round(step.quote.length/6),8,20);
+  const remaining=(step.start+step.length-position)/Number($("speed").value);
+  let cursor=announce ? .31 : .025;
+  for(let i=0;i<syllables;i++){
+    const length=.092+rand()*.086;
+    if(cursor+length>remaining)break;
+    const cadence=1+.12*Math.sin(i*1.59)+.13*(rand()-.5);
+    const pitch=basePitch*cadence;
+    const endPitch=pitch*(i===syllables-1 ? .79 : .90+rand()*.2);
+    syllable(filter,start+cursor,pitch,length,vowels[Math.floor(rand()*vowels.length)],endPitch);
+    cursor+=length+.012+(i%5===4 ? .15 : 0);
+  }
+}
+function audioLabel(){
+  $("speakerIcon").innerHTML=icon($("audioMode").value==="none"?"muted":"sound");
+}
+$("audioMode").onchange=()=>{
+  audioLabel();
+  unlockSound();
+  silence();
+  if(playing)soundFor(getFrame().step,true);
+};
+function sample(ver,t,heldStep){
+  const step=heldStep||ver.scenes.find(a=>t<a.start+a.length)||ver.scenes.at(-1);
   const p=clamp((t-step.start)/step.length),clock=step.clock+p*step.seconds;
   const fraction=mix(step.from??0,step.to??1,p);
   const counts=[0,0,0];
@@ -1015,10 +1215,9 @@ function sample(ver,t){
   const presence=step.action==="opening"?Math.floor(mix(284,present,smooth(p))):present;
   return {step,p,t,clock,fraction,presence,total:counts.reduce((a,b)=>a+b),counts};
 }
-const getFrame=()=>sample(version,position);
+const getFrame=()=>sample(version,position,waiting);
 function stats(s){
   const {step,p,presence,total,counts,clock}=s;
-  const v=votes[step.index];
   const pair=(a,b)=>'<div class="between">'+a+'<strong>'+b+'</strong></div>';
   function bar(pct,mark=false){
     return '<div class="bar"><i style="width:'+pct+'%"></i>'+(mark?'<b></b>':'')+'</div>';
@@ -1030,7 +1229,10 @@ function stats(s){
       let seconds=(1-s.fraction)*(step.converted?240:mark?180:60);
       if(step.support)seconds=60-p*35;
       if(step.overtime)seconds=Math.max(0,40-p*55);
-      note=step.action==="incident"?"Relógio pausado":step.support?Math.floor(p*31)+" de 31 apoios":seconds<.01?"Aguardando o fim da fala":"Prazo restante";
+      if(step.action==="incident")note="Relógio pausado";
+      else if(step.support)note=Math.floor(p*31)+" de 31 apoios";
+      else if(seconds>.01)note="Prazo restante";
+      else note=p===1?"Coleta concluída":"Aguardando o fim da fala";
       if(seconds>0)note+=" · "+time(Math.ceil(seconds));
     }else note+=" · "+time(clock-version.scenes.find(a=>a.index===step.index&&a.action==="collect").clock);
     return pair("Votos registrados",total+' <small>/ 513</small>')+bar(total/513*100)+'<small>'+note+'</small>';
@@ -1051,8 +1253,8 @@ function stats(s){
 }
 function transport(){
   const end=position>=version.duration;
-  const label=end?"Reproduzir novamente":playing?"Pausar":"Reproduzir";
-  $("state").textContent=end?"Fim da sessão":playing?"Em andamento":"Em pausa";
+  const label=end?"Reproduzir novamente":waiting?"Avançar para a próxima cena":playing?"Pausar":"Reproduzir";
+  $("state").textContent=end?"Fim da sessão":intro?"Antes de começar":waiting?"Aguardando avanço":playing?"Em andamento":"Em pausa";
   document.body.classList.toggle("paused",!playing);
   $("play").innerHTML=icon(playing?"pause":"play");
   $("play").title=label+" (espaço)";$("play").setAttribute("aria-label",label);
@@ -1064,7 +1266,6 @@ function agenda(i){
     el.setAttribute("aria-current",j===i?"step":"false");
     el.firstElementChild.innerHTML=j<i?icon("check"):j+1;
   });
-  $("next").disabled=i===labels.length-1;
 }
 function update(){
   const s=getFrame(),a=s.step;
@@ -1077,6 +1278,20 @@ function update(){
     $("person").textContent=a.speaker;
     $("quote").textContent=a.quote;
     if(a.chapter!==chapterIndex)agenda(a.chapter);
+    if(intro){
+      $("person").textContent="Sessão guiada";
+      $("quote").textContent="Em quais decisões dá para saber como cada deputado votou? Acompanhe a sessão e use a seta para avançar.";
+      $("title").textContent=version.prc?"Com a nova regra":"Pela regra atual";
+      $("explain").textContent=version.prc?
+        "O projeto de resolução (PRC) propõe identificar cada voto nas decisões públicas do Plenário. Veja como seria a mesma sessão.":
+        "A Câmara vota de duas formas em público. Na simbólica, vemos o resultado do grupo. Na nominal, vemos também o voto de cada deputado.";
+    }
+    const end=position>=version.duration;
+    $("advanceLabel").textContent=intro?"Começar":end?"Comparar":a.number===version.scenes.length-1?"Concluir":"Avançar";
+    $("counter").textContent=intro||end?"":(a.number+1)+" / "+version.scenes.length;
+    $("prev").disabled=intro||(!end&&a.number===0);
+    $("next").disabled=end;
+    if(!intro&&!end)soundFor(a,true);
     previousStep=a;
   }
   if(position>=version.duration){
@@ -1084,8 +1299,11 @@ function update(){
     $("explain").textContent="Consulte os registros ou compare os resultados desta pauta com os do outro cenário.";
     $("person").textContent=narrator;
     $("quote").textContent=version.prc?"As quatro decisões têm votos individuais publicados.":"Duas decisões têm lista nominal. As outras duas registram o resultado coletivo.";
-    previousStep=null;
+    $("counter").textContent="";
+    $("advanceLabel").textContent="Comparar";
+    $("next").disabled=true;
   }
+  $("advance").hidden=automatic&&!intro&&position<version.duration;
   const markup=stats(s);
   if($("stats").dataset.last!==markup){
     $("stats").innerHTML=markup;$("stats").dataset.last=markup;
@@ -1103,19 +1321,38 @@ function update(){
   render(s);
 }
 function jump(t,run=playing){
+  const wasPlaying=playing;
+  if(intro||position>=version.duration)previousStep=null;
+  intro=false;
+  waiting=false;
   position=clamp(t,0,version.duration);
   playing=run&&position<version.duration;
+  if(playing&&!scrubbing)unlockSound();
+  if(!playing||scrubbing)silence();
   lastTick=0;
+  const resume=playing&&!wasPlaying&&previousStep===getFrame().step;
   transport();update();
+  if(resume)soundFor(previousStep,false);
+}
+function advance(){
+  if(intro){jump(0,true);return}
+  if(position>=version.duration){$("compare").click();return}
+  const step=getFrame().step;
+  jump(step.start+step.length,true);
+}
+function previous(){
+  const current=getFrame().step;
+  const number=position>=version.duration?current.number:Math.max(current.number-1,0);
+  jump(version.scenes[number].start,true);
 }
 function choose(i){
   const old=getFrame();
   const next=versions[i];
   if(next===version&&previousStep)return;
-  const initial=previousStep===null&&position===0;
+  const initial=intro;
   let target=next.starts[old.step.chapter];
   const matches=next.scenes.filter(a=>a.chapter===old.step.chapter&&a.title===old.step.title);
-  if(matches.length)target=matches[0].start+matches[0].length*old.p;
+  if(matches.length)target=matches[0].start+matches[0].length*(waiting?0:old.p);
   else if(old.step.action==="result"||old.step.action==="publish")target=next.records[old.step.index].video;
   else if(["symbol","collect","verify","incident","provisional"].includes(old.step.action))target=next.scenes.find(a=>a.index===old.step.index&&["symbol","collect"].includes(a.action)).start;
   const finished=position===version.duration;
@@ -1128,17 +1365,29 @@ function choose(i){
     const tick=document.createElement("b");
     tick.style.left=t/version.duration*100+"%";$("track").append(tick);
   });
-  jump(finished||initial?0:target,playing||finished);
+  if(initial){
+    previousStep=null;
+    transport();update();
+  }else jump(finished?0:target,playing||finished||!!waiting);
 }
 function tick(now){
   if(playing&&!scrubbing&&!modal.open&&!document.hidden){
     if(lastTick){
       const dt=(now-lastTick)/1000;
       if(dt<1/32){requestAnimationFrame(tick);return}
-      position=Math.min(position+Math.min(dt,.25)*Number($("speed").value),version.duration);
+      const step=getFrame().step;
+      const nextTime=position+Math.min(dt,.25)*Number($("speed").value);
+      const boundary=step.start+step.length;
+      if(!automatic&&nextTime>=boundary&&boundary<version.duration){
+        position=boundary;
+        waiting=step;
+        playing=false;
+        silence();
+        transport();
+      }else position=Math.min(nextTime,version.duration);
     }
     lastTick=now;
-    if(position>=version.duration){playing=false;transport()}
+    if(position>=version.duration){playing=false;silence();transport()}
     update();
   }else lastTick=0;
   requestAnimationFrame(tick);
@@ -1146,20 +1395,39 @@ function tick(now){
 labels.forEach((label,i)=>{
   const button=document.createElement("button");
   button.innerHTML="<span></span>"+label;
-  button.onclick=()=>jump(version.starts[i],playing||position===version.duration);
+  button.onclick=()=>jump(version.starts[i],true);
   $("chapters").append(button);
 });
-$("play").onclick=()=>jump(position>=version.duration?0:position,!playing);
-$("prev").onclick=()=>jump(version.starts[Math.max(0,chapterIndex-1)]);
-$("next").onclick=()=>jump(version.starts[Math.min(labels.length-1,chapterIndex+1)]);
+$("play").onclick=()=>{
+  if(waiting||intro)advance();
+  else jump(position>=version.duration?0:position,!playing);
+};
+$("prev").onclick=previous;
+$("next").onclick=advance;
+$("advance").onclick=advance;
+$("auto").onclick=()=>{
+  automatic=!automatic;
+  $("auto").setAttribute("aria-pressed",automatic);
+  if(automatic&&(waiting||intro))advance();
+  else if(automatic&&!playing)jump(position===version.duration?0:position,true);
+  else update();
+};
 $("restart").onclick=()=>jump(0,true);
 $("today").onclick=()=>choose(0);
 $("prc").onclick=()=>choose(1);
 $("seek").onpointerdown=e=>{
   scrubbing=true;
+  silence();
   e.currentTarget.setPointerCapture(e.pointerId);
 };
-$("seek").onlostpointercapture=()=>{scrubbing=false;lastTick=0};
+$("seek").onlostpointercapture=()=>{
+  scrubbing=false;
+  lastTick=0;
+  if(playing){
+    unlockSound();
+    soundFor(getFrame().step,false);
+  }
+};
 $("seek").oninput=e=>jump(Number(e.target.value),playing);
 $("full").onclick=async()=>{
   if(document.fullscreenElement)await document.exitFullscreen();
@@ -1175,11 +1443,17 @@ document.addEventListener("keydown",event=>{
   if(modal.open||event.ctrlKey||event.altKey||event.metaKey||event.target.matches("select,input"))return;
   if(event.code==="Space"&&!event.target.closest("button")){event.preventDefault();$("play").click()}
   if(["ArrowLeft","ArrowRight"].includes(event.key)){
-    event.preventDefault();jump(position+(event.key==="ArrowLeft"?-5:5));
+    event.preventDefault();
+    if(event.key==="ArrowLeft")previous();
+    else if(position<version.duration)advance();
   }
 });
-document.addEventListener("visibilitychange",()=>{lastTick=0});
+document.addEventListener("visibilitychange",()=>{
+  lastTick=0;
+  if(document.hidden)silence();
+});
 function show(title,html){
+  silence();
   $("modalTitle").textContent=title;$("content").innerHTML=html;
   if(!modal.open)modal.showModal();
   $("hint").style.display="none";
@@ -1194,6 +1468,9 @@ modal.addEventListener("click",e=>{
 });
 $("guide").onclick=()=>show("Como acompanhar a sessão",`
   <p>Esta sessão deliberativa extraordinária começa às 10h e trata apenas da Ordem do Dia. A pauta, as falas, as pessoas e os votos são fictícios. A ilustração representa uma amostra dos presentes no Plenário Ulysses Guimarães.</p>
+  <h3>Avance no seu ritmo</h3>
+  <p>Clique em <b>Começar</b>. Um balão branco identifica quem está falando. Ao fim de cada cena, a fala e a explicação ficam na tela. Clique em <b>Avançar</b> ou pressione → para continuar. Use ← para rever uma cena.</p>
+  <p>Ative <b>Automático</b> para assistir sem pausas. Em <b>Vozes e avisos</b>, escolha entre ouvir os murmúrios e os sinais de transição, ouvir só os avisos ou desligar o som. Os murmúrios são efeitos sonoros. Leia as falas abaixo da imagem.</p>
   <h3>Dois jeitos de votar</h3>
   <p><b>Regra atual.</b> Na votação simbólica, os favoráveis ficam sentados e os contrários se manifestam. A Presidência avalia o conjunto. Um pedido de verificação com apoio suficiente pode levar à votação nominal. Matérias de quórum especial já usam esse processo.</p>
   <p><b>Com o PRC.</b> A minuta de projeto de resolução da Câmara torna nominal toda votação ostensiva do Plenário. A cena se passa após o prazo de implantação de 180 dias. O voto é pessoal, pode ser alterado antes do fim e gera recibo. O silêncio não conta como voto.</p>
@@ -1202,7 +1479,7 @@ $("guide").onclick=()=>show("Como acompanhar a sessão",`
   <p>O relógio do Plenário avança em tempo simulado. A barra inferior mede a duração do vídeo. Os trechos têm compressões diferentes para que seja possível ler as falas. Os tempos deste roteiro são hipóteses didáticas.</p>
   <p>Um ponto azul marca o registro eletrônico. Na apuração, verde (✓) significa sim, vermelho (×) significa não e amarelo (–) indica abstenção. As abstenções contam para o quórum. A marca no indicador de presença representa 257 deputados.</p>
   <h3>Explore</h3>
-  <p>Alterne os cenários para rever a mesma decisão. Escolha uma etapa no roteiro ou arraste a barra. Use espaço para pausar e as setas para avançar ou voltar cinco segundos. Clique em um deputado para consultar seus registros.</p>
+  <p>Alterne os cenários para rever a mesma decisão. Escolha uma etapa no roteiro ou arraste a barra. Use o botão de pausa para interromper uma cena. Clique em um deputado para consultar seus registros.</p>
   <p><a target="_blank" rel="noopener" href="https://www2.camara.leg.br/legin/fed/rescad/1989/resolucaodacamaradosdeputados-17-21-setembro-1989-320110-normaatualizada-pl.html">Regimento Interno, arts. 67, 117, 162 e 180 a 187</a> ·
   <a target="_blank" rel="noopener" href="https://github.com/tmureebe/PRC-votacao-simbolica/blob/main/texto.md">Minuta do PRC</a> ·
   <a target="_blank" rel="noopener" href="https://github.com/tmureebe/PRC-votacao-simbolica/blob/main/docs/artigo/artigo_votacao_nominal.pdf">Artigo de fundamentação</a></p>`);
@@ -1229,7 +1506,8 @@ $("compare").onclick=()=>{
     <button class="primary" data-version="0">Ver regra atual</button><button class="primary" data-version="1">Ver com o PRC</button>`);
 };
 function recordAvailable(r){
-  return position>=r.video+(version.prc?6:0);
+  const release=r.video+(version.prc?6:0);
+  return waiting?position>release:position>=release;
 }
 function records(){
   const list=version.records.filter(recordAvailable);

@@ -13,7 +13,9 @@ Altera o Regimento Interno da Câmara dos Deputados para instituir a votação n
 
 ## Plenário em movimento
 
-Acompanhe uma sessão fictícia da abertura ao encerramento. Alterne entre **Regra atual** e **Com o PRC** para comparar a mesma pauta, conferir os placares e consultar os votos de cada deputado. Cada cenário dura cerca de três minutos.
+Acompanhe uma sessão fictícia da abertura ao encerramento. Alterne entre **Regra atual** e **Com o PRC** para comparar a mesma pauta, conferir os placares e consultar os votos de cada deputado. No modo guiado, clique em **Começar** e use **Avançar** para passar de uma fala à próxima. O balão branco mostra quem está falando.
+
+Ative **Automático** para assistir à sessão inteira em cerca de três minutos. No controle de som, escolha **Vozes e avisos**, **Só avisos** ou **Sem som**. As vozes são murmúrios sintetizados que acompanham as falas escritas.
 
 [Baixe a animação em HTML](https://github.com/tmureebe/PRC-votacao-simbolica/raw/refs/heads/main/docs/proposta/plenario.html) e abra o arquivo `plenario.html` no navegador. A simulação funciona offline. Se o navegador exibir o código, use **Salvar como** para guardar o arquivo com a extensão `.html`.
 
