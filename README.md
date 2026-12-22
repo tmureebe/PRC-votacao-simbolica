@@ -1,43 +1,45 @@
-# Modelo de proposição legislativa cidadã
+# Votação nominal no Plenário da Câmara dos Deputados
 
-A [**Engenharia Legislativa Aberta**](https://tmureebe.github.io/catalogo-legislativo-brasil/) é uma iniciativa cidadã para escrever, discutir e aperfeiçoar propostas legislativas em público. Qualquer pessoa ou grupo pode usar este modelo para publicar uma **minuta** (uma versão preliminar do texto legislativo) e convidar outras pessoas a revisá-la.
+Altera o Regimento Interno da Câmara dos Deputados para instituir a votação nominal nas deliberações ostensivas do Plenário, disciplinar a coleta dos votos e assegurar a publicação do resultado por item deliberado.
 
-Você mantém **uma proposta por repositório** na sua conta do GitHub. Ali ficam o texto, o histórico das versões e as discussões. Você decide quais sugestões incorporar.
+| Campo | Informação |
+| --- | --- |
+| Autoria | [tmureebe](https://github.com/tmureebe) |
+| Tema | Transparência legislativa |
+| Tipo | Projeto de resolução |
+| Esfera | Federal |
+| Situação | Rascunho |
+| Localidade | Brasil |
 
-Para que os leitores encontrem propostas de diferentes autores em uma só busca, o **Catálogo Legislativo Brasil** reúne as fichas das minutas e aponta para o texto integral em cada repositório. A participação no catálogo é opcional.
+## Por que esta proposta foi criada
 
-**[Criar minha primeira proposta pelo navegador](docs/guia.md)** · [Pesquisar propostas no catálogo](https://tmureebe.github.io/catalogo-legislativo-brasil/#consulta)
+A votação simbólica permite conhecer o resultado de uma deliberação sem registrar a posição individual de cada deputado. O artigo que fundamenta esta proposta identificou 1.581 decisões sem lista de votos entre 2.135 decisões ostensivas do Plenário em 2025 e nos dez primeiros meses de 2026 (74%). A proposta busca assegurar que os cidadãos possam saber o que foi votado e como cada representante se manifestou, inclusive em decisões sobre a tramitação das matérias.
 
-## Como a colaboração funciona na prática
+## O que a proposta prevê
 
-Na [minuta de exemplo](texto.md), o art. 1º propõe que o município divulgue os horários e serviços das bibliotecas públicas. Imagine que uma moradora queira saber onde consultar essas informações.
+- Institui a votação nominal nas deliberações ostensivas do Plenário, tanto de mérito quanto de procedimento, preservadas as hipóteses de escrutínio secreto.
+- Permite a coleta eletrônica durante as etapas regimentais de discussão, encaminhamento e orientação, com prazos mínimos, encerramento automático e possibilidade de conversão para o rito ordinário.
+- Restringe o agrupamento de deliberações a hipóteses específicas, assegura o direito de desmembramento e prevê contestação e contingência.
+- Determina a divulgação do objeto votado, dos votos individuais e dos resultados em formato aberto, com identificação por item.
+- Prevê 180 dias para a implantação, com exercícios sem efeito deliberativo e avaliação anual.
 
-- Em **Issues**, ela pode abrir uma discussão sobre os canais de divulgação.
-- Em uma **pull request**, pode sugerir que o artigo especifique “no site da prefeitura e na entrada de cada biblioteca”. Se a sugestão for aceita, qualquer pessoa poderá comparar a nova redação com a anterior no histórico.
-- Com **Fork**, ela pode criar uma cópia vinculada à original e desenvolver uma alternativa. Essa versão também pode ter uma entrada própria no catálogo.
+## Texto e participação
 
-## Como publicar sua proposta
+- [Leia o texto integral e a justificação](texto.md).
+- [Baixe o projeto de resolução em PDF](docs/proposta/projeto_de_resolucao_votacao_nominal.pdf) ou [acesse o arquivo LaTeX](docs/proposta/projeto_de_resolucao_votacao_nominal.tex).
+- [Consulte a ficha da proposição](proposicao.json).
+- Use a aba **Issues** para comentar ou perguntar. Para sugerir uma redação, envie uma **Pull request**.
 
-1. Selecione **Use this template → Create a new repository** e crie um repositório público na sua conta.
-2. Na sua cópia, substitua o exemplo em [`texto.md`](texto.md) pelo título, pelos artigos e pela justificação da sua proposta.
-3. No [gerador de fichas](https://tmureebe.github.io/catalogo-legislativo-brasil/gerador.html), preencha ou importe o título, a ementa (resumo da medida), a autoria, o tema, o tipo, a esfera e a situação. Substitua a ficha de exemplo em [`proposicao.json`](proposicao.json) pela ficha gerada, mantendo o arquivo ao lado de `texto.md` na raiz do repositório.
-4. Use [`README.modelo.md`](README.modelo.md) para substituir este `README.md` por uma apresentação do problema e das medidas que você propõe.
-5. Confira a validação em **Actions → Validar proposição**. Para participar do catálogo, adicione o tópico `proposicao-legislativa-br` em **About → Topics**.
+## Artigo de fundamentação
 
-O [guia ilustrado](docs/guia.md) detalha cada etapa. Cada *commit* registra uma versão que você pode consultar em **History**.
+**Votação nominal como regra no Plenário da Câmara dos Deputados — Desenho regimental, custo em tempo e uso público dos registros** (21 de dezembro de 2026).
 
-## Como o catálogo reúne as propostas
+O artigo apresenta a minuta, analisa dados de votações da Câmara, simula o impacto da reforma na duração das sessões e discute aplicações dos registros públicos. Trata-se de um texto de trabalho, sem revisão por pares.
 
-O catálogo procura periodicamente repositórios públicos com o tópico e verifica os arquivos segundo [critérios técnicos públicos](https://tmureebe.github.io/catalogo-legislativo-brasil/criterios.html), sem avaliar o mérito político da proposta. Após a indexação pelo GitHub e a coleta, a ficha pode ser encontrada por tema, tipo, esfera, autoria e situação. O resultado leva à versão exata do texto consultada no seu repositório.
+- [Leia o artigo em PDF](docs/artigo/artigo_votacao_nominal.pdf).
+- [Baixe o artigo em DOCX](docs/artigo/artigo_votacao_nominal.docx).
+- [Consulte o artigo em Markdown](docs/artigo/artigo_votacao_nominal.md).
 
-Para sair do catálogo, remova o tópico. A mudança aparece após a atualização do índice e o texto continua no seu repositório. O [código do catálogo](https://github.com/tmureebe/catalogo-legislativo-brasil) é aberto, o que permite criar catálogos independentes a partir das mesmas propostas.
+Esta minuta cidadã integra a iniciativa [Engenharia Legislativa Aberta](https://tmureebe.github.io/catalogo-legislativo-brasil/).
 
-**A inclusão no catálogo não inicia a tramitação legislativa.** A autoria e a situação são autodeclaradas. A apresentação formal da proposta segue as regras da casa legislativa competente.
-
-## Validação e licença
-
-O arquivo [`schema.json`](schema.json) define os campos e valores aceitos na versão 1 da ficha. Compare a [ficha do projeto de lei sobre bibliotecas](proposicao.json) com a [ficha de uma proposta de emenda à Constituição (PEC)](docs/exemplo-pec.json). O validador também aceita a denominação “Proposta de emenda” usada nas fichas antigas de PEC.
-
-Para executar a mesma verificação do GitHub Actions no seu computador, rode `python3 validar.py` na pasta do repositório.
-
-O material do modelo usa a licença [Apache 2.0](LICENSE). Ao criar sua própria proposição, identifique a licença que deseja aplicar ao seu texto.
+**Licença da proposição** — [Apache 2.0](LICENSE), conforme a licença do repositório.

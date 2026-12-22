@@ -1,10 +1,10 @@
 {
   "versao": "1",
-  "titulo": "Acesso ao acervo das bibliotecas municipais",
-  "ementa": "Propõe a divulgação dos horários e dos serviços das bibliotecas municipais.",
-  "autor": "Autoria de exemplo",
-  "tema": "Cultura",
-  "tipo": "Projeto de lei",
-  "esfera": "Municipal",
+  "titulo": "Votação nominal no Plenário da Câmara dos Deputados",
+  "ementa": "Altera o Regimento Interno da Câmara dos Deputados para instituir a votação nominal nas deliberações ostensivas do Plenário, disciplinar a coleta dos votos e assegurar a publicação do resultado por item deliberado.",
+  "autor": "tmureebe",
+  "tema": "Transparência legislativa",
+  "tipo": "Projeto de resolução",
+  "esfera": "Federal",
   "situacao": "Rascunho"
 }
